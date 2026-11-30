@@ -61,6 +61,18 @@ Since the jar is optional; this is supplied by the user. so we don't physically 
     <packageUrl regex="true">^pkg:maven/org\.eclipse\.jetty(\.http2|\.websocket)?/.+@10\.0\.26$</packageUrl>
     <cve>CVE-2026-2332</cve>
   </suppress>
+  <suppress>
+    <notes><![CDATA[
+      CVE-2026-95533 affects the Jetty JSON parser in jetty-util-ajax 10.0.26.
+      No newer Jetty 10 release is published in Maven Central; fixing it requires a major-version
+      migration. Recursive untrusted JSON may cause a StackOverflowError, so this remains an
+      unresolved risk, not a remediation.
+      https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-util-ajax/maven-metadata.xml
+      https://www.cve.org/CVERecord?id=CVE-2026-95533
+    ]]></notes>
+    <packageUrl>pkg:maven/org.eclipse.jetty/jetty-util-ajax@10.0.26</packageUrl>
+    <cve>CVE-2026-95533</cve>
+  </suppress>
     <suppress>
     <notes><![CDATA[
       com.ibm.mq.allclient 9.4.5.1 is the newest published 9.x CD client:
@@ -85,6 +97,12 @@ Since the jar is optional; this is supplied by the user. so we don't physically 
       https://www.ibm.com/support/pages/node/7294664
       Managed File Transfer: CVE-2026-11724, affected CD versions 9.4.0.0 through 9.4.5.1.
       https://www.ibm.com/support/pages/node/7294503
+      Managed File Transfer: CVE-2026-13284, CVE-2026-13289 and CVE-2026-13292.
+      https://www.ibm.com/support/pages/security-bulletin-ibm-mq-managed-file-transfer-vulnerable-xml-external-entity-injection-cve-2026-13284
+      https://www.ibm.com/support/pages/security-bulletin-ibm-mq-managed-file-transfer-vulnerable-xml-external-entity-injection-cve-2026-13289
+      https://www.ibm.com/support/pages/security-bulletin-ibm-mq-managed-file-transfer-affected-arbitrary-code-execution-vulnerability-cve-2026-13292
+      Runtime runmqccred utility: CVE-2026-14252.
+      https://www.ibm.com/support/pages/security-bulletin-ibm-mq-affected-pasword-disclosure-vulnerability-runmqccred-utility-cve-2026-14252
       Native standard client: CVE-2026-14511, affected versions 9.4.5.0 through 9.4.5.1.
       https://www.ibm.com/support/pages/node/7290859
       These exclusions apply only to this exact Java artifact, not to an MQ server/client deployment.
@@ -105,5 +123,9 @@ Since the jar is optional; this is supplied by the user. so we don't physically 
     <cve>CVE-2026-12538</cve>
     <cve>CVE-2026-12550</cve>
     <cve>CVE-2026-13271</cve>
+    <cve>CVE-2026-13284</cve>
+    <cve>CVE-2026-13289</cve>
+    <cve>CVE-2026-13292</cve>
+    <cve>CVE-2026-14252</cve>
     </suppress>
 </suppressions>
